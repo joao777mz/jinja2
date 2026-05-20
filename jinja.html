@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>templates</title>
+    <!-- Bootstrap para o visual moderno e responsivo -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light p-4">
+
+    <div class="container bg-white p-5 rounded shadow-sm" style="max-width: 800px;">
+        
+        <!-- 1 - Mensagem de Boas-vindas -->
+        <h1 class="mb-4 text-primary">Olá, {{ nome }}!</h1>
+        <hr>
+
+        <!-- 2 - Nome e Idade -->
+        <div class="alert alert-info py-2 shadow-sm">
+            <strong>Perfil do Usuário:</strong> {{ nome }} tem {{ idade }} anos.
+        </div>
+
+        <!-- 3 - Dados do Dicionário (Usuário) -->
+        <div class="card my-4">
+            <div class="card-header bg-dark text-white">Dados do Dicionário (Item 3)</div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Nome:</strong> {{ usuario.nome }}</p>
+                <p class="mb-0"><strong>E-mail:</strong> {{ usuario.email }}</p>
+            </div>
+        </div>
+
+        <!-- 4 e 5 - Tabela com Lista de Alunos e Notas (Condicional) -->
+        <h3 class="mt-4 h5 text-secondary">Lista dos Alunos</h3>
+        <table class="table table-striped table-bordered mt-2">
+            <thead class="table-primary">
+                <tr>
+                    <th>Nome do Aluno</th>
+                    <th>Nota</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in alunos %}
+                <tr>
+                    <td>{{ aluno.nome }}</td>
+                    <td>{{ aluno.nota }}</td>
+                    <td>
+                        <!-- Condicional para exibir o status correto -->
+                        {% if aluno.nota >= 7 %}
+                            <span class="badge bg-success">Aprovado</span>
+                        {% else %}
+                            <span class="badge bg-danger">Reprovado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
